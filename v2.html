@@ -564,6 +564,56 @@ h1,h2,h3{text-wrap:balance}
 .cycle .n2{right:0;left:auto;width:21%;top:40%}
 .cycle .n4{left:0;right:auto;width:21%;top:40%}
 @media (max-width:640px){.cycle > svg{left:0;width:100%}.cycle .cycle-center .logo{width:34%}}
+
+/* ===== Ajustes 27/11: hero da v1, sem formas de lápide, fotos nos boxes, faixa de uma linha ===== */
+/* Hero: coluna da esquerda igual à da v1 */
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:26px;min-width:0}
+.hero h1{font-family:var(--display);font-size:clamp(3.3rem,8.2vw,7.4rem);line-height:.9;letter-spacing:-.02em;color:var(--brand)}
+.hero h1 em{font-family:var(--serif);font-style:italic;color:var(--flavor);font-size:.86em;display:block;margin-top:.08em;padding-left:0}
+.hero .lede{font-size:1.18rem;color:var(--fg);max-width:none}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.specs{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);padding-top:18px;margin-top:6px;align-self:stretch}
+.spec{padding-right:22px;margin-right:22px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.spec:last-child{border:0;margin-right:0;padding-right:0}
+.spec b{font-family:var(--serif);font-weight:400;font-size:1.65rem;color:var(--brand);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* Sem formas de lápide: círculos e retângulos arredondados */
+.vs-stage,.vs-stage::before{border-radius:28px!important}
+
+/* Onde ela cabe: a foto ocupa o card inteiro */
+.occ-card.ph{background:#15292B;color:#F2EFE8;aspect-ratio:4/5;min-height:0;padding:24px;justify-content:space-between}
+.occ-card.ph .occ-ph{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;transform:none!important;filter:none;z-index:0}
+.occ-card.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,34,38,.55) 0%,rgba(14,34,38,0) 22%,rgba(14,34,38,0) 34%,rgba(14,34,38,.6) 58%,rgba(14,34,38,.92) 100%)}
+.occ-card.ph > :not(.occ-ph){position:relative;z-index:2}
+.occ-card.ph .tag{opacity:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.occ-txt{display:flex;flex-direction:column;gap:8px}
+.occ-card.ph .when{font-family:var(--display);font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:.95}
+.occ-card.ph:first-child .when{font-size:3.4rem}
+.occ-card.ph h3{font-size:1.4rem;margin:0}
+.occ-card.ph p{opacity:.88;font-size:.95rem;margin:0}
+.occ-card.ph .claim{align-self:flex-start;margin-top:6px}
+
+/* Vídeos: a foto ocupa o box inteiro */
+.vid{aspect-ratio:4/5!important;border-radius:22px!important;background:#15292B!important;isolation:isolate}
+.vid > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vid::before{background:rgba(14,34,38,.45);border-color:rgba(242,239,232,.9)!important;backdrop-filter:blur(2px);z-index:1}
+.vid::after{z-index:2}
+.vid > b,.vid > small{position:relative;z-index:2}
+.vid > b{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.vid > small{color:rgba(242,239,232,.85)}
+.vid .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,34,38,0) 45%,rgba(14,34,38,.88) 100%)}
+@media (min-width:641px) and (max-width:1000px){.vid{aspect-ratio:4/5!important}}
+
+/* Faixa antes do fechamento: uma linha, igual à da v1 */
+.marquee{background:var(--band-2);color:var(--band-fg);overflow:hidden;border-block:1px solid rgba(242,239,232,.14)}
+.marquee-track{display:flex;width:max-content;animation:gira-slide 40s linear infinite;padding-block:18px}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.4vw,1.9rem);white-space:nowrap;padding:0 .6em;display:flex;align-items:center;gap:1.2em}
+.marquee span::after{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--lima)}
+@keyframes gira-slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none!important}}
+.hero-copy{max-width:min(540px,44%)}
+@media (max-width:900px){.hero-copy{max-width:none}}
 </style>
 </head>
 <body>
@@ -625,9 +675,18 @@ h1,h2,h3{text-wrap:balance}
     <img class="hero-bg" src="mesa.webp" alt="" width="1376" height="768">
     <div class="wrap">
       <div class="hero-copy">
+        <span class="eyebrow">Brownie de Cacau · a primeira barra</span>
         <h1 id="hero-h">Gostoso<em>por inteiro.</em></h1>
-        <p class="lede">Brownie de Cacau, macio em cada mordida. Nossa primeira barra.</p>
-        <a class="btn btn-primary" href="#produtos">Quero experimentar <span class="arr">→</span></a>
+        <p class="lede">Uma pausa que dá gosto. Nossa primeira barra combina sabor de cacau, textura pensada para dar prazer e ingredientes escolhidos com cuidado.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#produtos">Quero experimentar <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#a-gira">Conhecer a GIRA</a>
+        </div>
+        <div class="specs" aria-label="Destaques da barra">
+          <div class="spec"><b>10 g</b><span>proteína</span></div>
+          <div class="spec"><b>11 g</b><span>fibra</span></div>
+          <div class="spec"><b>50 g</b><span>a barra</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -729,12 +788,12 @@ h1,h2,h3{text-wrap:balance}
       <div class="arrows"><button id="prev" aria-label="Ocasião anterior">←</button><button id="next" aria-label="Próxima ocasião">→</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Ocasiões de consumo, arraste para o lado">
-      <article class="occ-card"><span class="tag">Fome da tarde</span><img class="scene" src="mesa.webp" alt="Duas barras GIRA sobre uma mesa de madeira"><div><span class="when">15h40</span><h3 style="margin-top:12px">Uma pausa que valha a pena.</h3><p>Entre uma reunião e outra, um respiro com gosto de cacau.</p></div></article>
-      <article class="occ-card c-band"><span class="tag">Na rotina</span><span class="when">Bolsa, mochila, carro.</span><img src="bar-plain.webp" alt=""><div><h3>Algo bom e confiável por perto.</h3><p>Pensada para ir junto. Não derrete no bolso.</p></div></article>
-      <article class="occ-card c-pedal"><span class="tag">No pedal</span><span class="when">Três horas de estrada.</span><img src="bar-teal.webp" alt=""><div><h3>Energia em movimento.</h3><p>Vai no bolso da camisa e chega inteira no fim do treino.</p><span class="claim">Não derrete no bolso</span></div></article>
-      <article class="occ-card c-mata"><span class="tag">Ao ar livre</span><span class="when">Trilha, mar, rocha.</span><img src="bar-teal.webp" alt=""><div><h3>Para quem gosta de estar lá fora.</h3><p>Macia até no fim da trilha. Para quem cuida do lugar onde se diverte.</p></div></article>
-      <article class="occ-card c-cacau"><span class="tag">Depois do movimento</span><span class="when">Yoga, pilates, remo.</span><img src="bar-cacau.webp" alt=""><div><h3>Uma recompensa que cabe no dia.</h3><p>Sem discurso de performance. Só o prazer de ter se mexido.</p></div></article>
-      <article class="occ-card"><span class="tag">Vontade de doce</span><span class="when">Agora.</span><img src="bar-plain.webp" alt=""><div><h3>Sabor sem abrir mão do cuidado.</h3><p>Acontece. A gente entende.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-pausa-reuniao.webp" alt="Duas pessoas sorrindo numa pausa entre reuniões" loading="lazy"><span class="tag">Fome da tarde</span><div class="occ-txt"><span class="when">15h40</span><h3>Uma pausa que valha a pena.</h3><p>Entre uma reunião e outra, um respiro com gosto de cacau.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-mochila-carro.webp" alt="Mochila amarela no banco do carro" loading="lazy"><span class="tag">Na rotina</span><div class="occ-txt"><span class="when">Bolsa, mochila, carro.</span><h3>Algo bom e confiável por perto.</h3><p>Pensada para ir junto. Não derrete no bolso.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-no-pedal.webp" alt="Ciclista pedalando numa estrada de interior" loading="lazy"><span class="tag">No pedal</span><div class="occ-txt"><span class="when">Três horas de estrada.</span><h3>Energia em movimento.</h3><p>Vai no bolso da camisa e chega inteira no fim do treino.</p><span class="claim">Não derrete no bolso</span></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-trilha.webp" alt="Pessoa com mochila sobre uma pedra à beira-mar" loading="lazy"><span class="tag">Ao ar livre</span><div class="occ-txt"><span class="when">Trilha, mar, rocha.</span><h3>Para quem gosta de estar lá fora.</h3><p>Macia até no fim da trilha. Para quem cuida do lugar onde se diverte.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-yoga.webp" alt="Mãos enrolando um tapete de yoga" loading="lazy"><span class="tag">Depois do movimento</span><div class="occ-txt"><span class="when">Yoga, pilates, remo.</span><h3>Uma recompensa que cabe no dia.</h3><p>Sem discurso de performance. Só o prazer de ter se mexido.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-vontade-doce.webp" alt="Mulher sorrindo com uma barra na mão" loading="lazy"><span class="tag">Vontade de doce</span><div class="occ-txt"><span class="when">Agora.</span><h3>Sabor sem abrir mão do cuidado.</h3><p>Acontece. A gente entende.</p></div></article>
     </div>
   </section>
 
@@ -796,10 +855,10 @@ h1,h2,h3{text-wrap:balance}
         <article class="rev"><div class="rev-top"><span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg></span><div><span class="stars" aria-label="Avaliação pendente">☆☆☆☆☆</span><small>Nome e cidade</small></div></div><span class="kw">Ingredientes</span><p>O que chamou atenção no rótulo.</p></article>
       </div>
       <div class="videos" aria-label="Vídeos de quem provou, espaços reservados">
-        <div class="vid"><b>Primeira mordida</b><small>Reação de quem provou</small></div>
-        <div class="vid"><b>Unboxing do kit</b><small>Criador de conteúdo</small></div>
-        <div class="vid"><b>Três horas de pedal</b><small>A barra no fim do treino</small></div>
-        <div class="vid"><b>Perguntas e respostas</b><small>Criador responde dúvidas</small></div>
+        <div class="vid"><img src="video-primeira-mordida.webp" alt="Pessoa dando uma mordida numa barra" loading="lazy"><span class="shade"></span><b>Primeira mordida</b><small>Reação de quem provou</small></div>
+        <div class="vid"><img src="video-unboxing.webp" alt="Pessoa abrindo uma caixa, surpresa" loading="lazy"><span class="shade"></span><b>Unboxing do kit</b><small>Criador de conteúdo</small></div>
+        <div class="vid"><img src="video-tres-horas-pedal.webp" alt="Ciclista na estrada entre montanhas" loading="lazy"><span class="shade"></span><b>Três horas de pedal</b><small>A barra no fim do treino</small></div>
+        <div class="vid"><img src="video-perguntas.webp" alt="Boneco ao lado de um grande ponto de interrogação" loading="lazy"><span class="shade"></span><b>Perguntas e respostas</b><small>Criador responde dúvidas</small></div>
       </div>
       <p class="ph-note" style="text-align:center">Espaços reservados para depoimentos e vídeos reais, após os primeiros testes do Kit de Descoberta.</p>
       <div class="wom-cta"><button class="btn btn-ghost" type="button" data-toast="O formulário de avaliação entra aqui na versão final.">Deixar minha opinião</button></div>
@@ -807,13 +866,11 @@ h1,h2,h3{text-wrap:balance}
   </section>
 
   <!-- Tripa de transição para o fechamento -->
-  <div class="tripa" aria-label="O que a GIRA promete">
-    <ul>
-      <li>Macia em cada mordida</li>
-      <li>Ingredientes reais</li>
-      <li>Não derrete no bolso</li>
-      <li>Na medida certa para você e para o planeta</li>
-    </ul>
+  <div class="marquee" aria-label="O que a GIRA promete">
+    <div class="marquee-track">
+      <span>Macia em cada mordida</span><span>Ingredientes reais</span><span>Não derrete no bolso</span><span>Na medida certa para você e para o planeta</span><span>Macia em cada mordida</span><span>Ingredientes reais</span><span>Não derrete no bolso</span><span>Na medida certa para você e para o planeta</span>
+      <span>Macia em cada mordida</span><span>Ingredientes reais</span><span>Não derrete no bolso</span><span>Na medida certa para você e para o planeta</span><span>Macia em cada mordida</span><span>Ingredientes reais</span><span>Não derrete no bolso</span><span>Na medida certa para você e para o planeta</span>
+    </div>
   </div>
 </div>
 
