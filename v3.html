@@ -690,6 +690,17 @@ h1,h2,h3{text-wrap:balance}
   .flip .face-back{transform:none;opacity:0}
   .flip.is-video .face-back{opacity:1}
 }
+
+/* Card Fome da tarde: texto no alto, para as barras na mesa ficarem à mostra */
+.occ-card.ph.txt-top{justify-content:flex-start;gap:14px}
+.occ-card.ph.txt-top::before{background:linear-gradient(180deg,rgba(14,34,38,.9) 0%,rgba(14,34,38,.78) 30%,rgba(14,34,38,.25) 52%,rgba(14,34,38,0) 62%)}
+@media (max-width:640px){
+  .occ-card.ph.txt-top{gap:10px;padding:20px}
+  .occ-card.ph.txt-top .occ-txt{gap:4px}
+  .occ-card.ph.txt-top .when{font-size:2.5rem}
+  .occ-card.ph.txt-top h3{font-size:1.12rem}
+  .occ-card.ph.txt-top p{font-size:.86rem;line-height:1.4}
+}
 </style>
 </head>
 <body>
@@ -896,7 +907,7 @@ h1,h2,h3{text-wrap:balance}
       <div class="arrows"><button id="prev" aria-label="Ocasião anterior">←</button><button id="next" aria-label="Próxima ocasião">→</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Ocasiões de consumo, arraste para o lado">
-      <article class="occ-card ph"><img class="occ-ph" src="foto-pausa-reuniao.webp" alt="Duas pessoas sorrindo numa pausa entre reuniões" loading="lazy"><span class="tag">Fome da tarde</span><div class="occ-txt"><span class="when">15h40</span><h3>Uma pausa que valha a pena.</h3><p>Entre uma reunião e outra, um respiro com gosto de cacau.</p></div></article>
+      <article class="occ-card ph txt-top"><img class="occ-ph" src="foto-reuniao-mesa.webp" alt="Duas barras GIRA na mesa de uma reunião" loading="lazy"><span class="tag">Fome da tarde</span><div class="occ-txt"><span class="when">15h40</span><h3>Uma pausa que valha a pena.</h3><p>Entre uma reunião e outra, um respiro com gosto de cacau.</p></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-bolsa.webp" alt="Mãos guardando uma barra GIRA na bolsa" loading="lazy"><span class="tag">Na rotina</span><div class="occ-txt"><span class="when">Bolsa, mochila, carro.</span><h3>Algo bom e confiável por perto.</h3><p>Pensada para ir junto. Não derrete no bolso.</p></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-no-pedal.webp" alt="Ciclista pedalando numa estrada de interior" loading="lazy"><span class="tag">No pedal</span><div class="occ-txt"><span class="when">Três horas de estrada.</span><h3>Energia em movimento.</h3><p>Vai no bolso da camisa e chega inteira no fim do treino.</p><span class="claim">Não derrete no bolso</span></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-trilha.webp" alt="Pessoa com mochila sobre uma pedra à beira-mar" loading="lazy"><span class="tag">Ao ar livre</span><div class="occ-txt"><span class="when">Trilha, mar, rocha.</span><h3>Para quem gosta de estar lá fora.</h3><p>Macia até no fim da trilha. Para quem cuida do lugar onde se diverte.</p></div></article>
