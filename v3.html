@@ -678,7 +678,7 @@ h1,h2,h3{text-wrap:balance}
 
 /* ===== Hero: flip do círculo (foto ↔ vídeo) ===== */
 .hero-art .arch{background:none!important;overflow:visible!important;box-shadow:none!important;perspective:1600px}
-.flip{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;border-radius:50%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.65,0,.35,1);-webkit-tap-highlight-color:transparent}
+.flip{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;border-radius:50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.65,0,.35,1);-webkit-tap-highlight-color:transparent}
 .flip.is-video{transform:rotateY(180deg)}
 .flip .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--band);box-shadow:var(--shadow)}
 .flip .face img,.flip .face video{display:block;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
@@ -1394,27 +1394,32 @@ h1,h2,h3{text-wrap:balance}
   });
 
 
-  /* ---------- Hero: flip do círculo (foto ↔ vídeo) ---------- */
+  /* ---------- Hero: revezamento foto ↔ takes do vídeo, a cada 3 s ---------- */
   {
     const flip=$('#heroFlip'),vid=flip&&flip.querySelector('video');
     if(flip&&vid){
-      let onVideo=false,timer=0,visible=true;
-      const FRONT_MS=3500;
-      const schedule=()=>{clearTimeout(timer);if(reduce||!visible||onVideo)return;timer=setTimeout(()=>setFace(true),FRONT_MS)};
-      function setFace(v){
-        onVideo=v;flip.classList.toggle('is-video',v);
-        flip.setAttribute('aria-pressed',v);flip.setAttribute('aria-label',v?'Mostrar a foto':'Mostrar o vídeo');
-        if(v){vid.preload='auto';try{vid.currentTime=0}catch(e){}const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}
-        else{setTimeout(()=>{if(!onVideo)vid.pause()},reduce?0:1200)}
-        schedule();
-      }
-      vid.addEventListener('ended',()=>{if(onVideo)setFace(false)});
-      flip.addEventListener('click',()=>setFace(!onVideo));
-      addEventListener('load',()=>{vid.preload='auto';try{vid.load()}catch(e){}},{once:true});
+      const STEP=3000;                                   // cada face fica exatos 3 s
+      const TAKES=[[0,3.0333],[3.0333,6.1],[6.1,9.0333],[9.0333,12.0333]]; // os 4 takes do vídeo
+      let step=0,timer=0,visible=true,clock=0,take=0;   // step par = foto; ímpar = take
+      const seekTo=i=>{try{vid.currentTime=TAKES[i][0]+0.02}catch(e){}};
+      const heroPlay=()=>{const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})};
+      const heroShow=n=>{
+        step=n;const onVideo=step%2===1;
+        flip.classList.toggle('is-video',onVideo);
+        flip.setAttribute('aria-pressed',onVideo);flip.setAttribute('aria-label',onVideo?'Mostrar a foto':'Mostrar o vídeo');
+        if(onVideo){take=((step-1)/2)%TAKES.length;seekTo(take);heroPlay()}
+        else{vid.pause();seekTo((step/2)%TAKES.length)}  // já deixa o próximo take pronto
+      };
+      vid.addEventListener('timeupdate',()=>{if(step%2===1&&vid.currentTime>=TAKES[take][1]-0.04)vid.pause()});
+      const heroTick=()=>{heroShow((step+1)%(TAKES.length*2));clock+=STEP;timer=setTimeout(heroTick,Math.max(0,clock-performance.now()))};
+      const heroStart=()=>{clearTimeout(timer);if(reduce||!visible)return;clock=performance.now()+STEP;timer=setTimeout(heroTick,STEP)};
+      const heroStop=()=>{clearTimeout(timer);vid.pause()};
+      flip.addEventListener('click',()=>{heroShow((step+1)%(TAKES.length*2));heroStart()});
+      addEventListener('load',()=>{vid.preload='auto';try{vid.load()}catch(e){}seekTo(0)},{once:true});
       if('IntersectionObserver' in window){
-        const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(!visible){clearTimeout(timer);vid.pause()}else if(onVideo){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}else schedule()})},{threshold:.35});
+        const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(visible){if(step%2===1)heroPlay();heroStart()}else heroStop()})},{threshold:.35});
         heroIO.observe(flip);
-      }else schedule();
+      }else heroStart();
     }
   }
 
