@@ -897,7 +897,7 @@ h1,h2,h3{text-wrap:balance}
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Ocasiões de consumo, arraste para o lado">
       <article class="occ-card ph"><img class="occ-ph" src="foto-pausa-reuniao.webp" alt="Duas pessoas sorrindo numa pausa entre reuniões" loading="lazy"><span class="tag">Fome da tarde</span><div class="occ-txt"><span class="when">15h40</span><h3>Uma pausa que valha a pena.</h3><p>Entre uma reunião e outra, um respiro com gosto de cacau.</p></div></article>
-      <article class="occ-card ph"><img class="occ-ph" src="foto-mochila-carro.webp" alt="Mochila amarela no banco do carro" loading="lazy"><span class="tag">Na rotina</span><div class="occ-txt"><span class="when">Bolsa, mochila, carro.</span><h3>Algo bom e confiável por perto.</h3><p>Pensada para ir junto. Não derrete no bolso.</p></div></article>
+      <article class="occ-card ph"><img class="occ-ph" src="foto-bolsa.webp" alt="Mãos guardando uma barra GIRA na bolsa" loading="lazy"><span class="tag">Na rotina</span><div class="occ-txt"><span class="when">Bolsa, mochila, carro.</span><h3>Algo bom e confiável por perto.</h3><p>Pensada para ir junto. Não derrete no bolso.</p></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-no-pedal.webp" alt="Ciclista pedalando numa estrada de interior" loading="lazy"><span class="tag">No pedal</span><div class="occ-txt"><span class="when">Três horas de estrada.</span><h3>Energia em movimento.</h3><p>Vai no bolso da camisa e chega inteira no fim do treino.</p><span class="claim">Não derrete no bolso</span></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-trilha.webp" alt="Pessoa com mochila sobre uma pedra à beira-mar" loading="lazy"><span class="tag">Ao ar livre</span><div class="occ-txt"><span class="when">Trilha, mar, rocha.</span><h3>Para quem gosta de estar lá fora.</h3><p>Macia até no fim da trilha. Para quem cuida do lugar onde se diverte.</p></div></article>
       <article class="occ-card ph"><img class="occ-ph" src="foto-yoga.webp" alt="Mãos enrolando um tapete de yoga" loading="lazy"><span class="tag">Depois do movimento</span><div class="occ-txt"><span class="when">Yoga, pilates, remo.</span><h3>Uma recompensa que cabe no dia.</h3><p>Sem discurso de performance. Só o prazer de ter se mexido.</p></div></article>
@@ -1398,26 +1398,41 @@ h1,h2,h3{text-wrap:balance}
   {
     const flip=$('#heroFlip'),vid=flip&&flip.querySelector('video');
     if(flip&&vid){
-      const STEP=3000;                                   // cada face fica exatos 3 s
-      const TAKES=[[0,3.0333],[3.0333,6.1],[6.1,9.0333],[9.0333,12.0333]]; // os 4 takes do vídeo
-      let step=0,timer=0,visible=true,clock=0,take=0;   // step par = foto; ímpar = take
-      const seekTo=i=>{try{vid.currentTime=TAKES[i][0]+0.02}catch(e){}};
+      const STEP=3000;                    // cada face fica exatos 3 s
+      const SPIN=800;                     // duração do giro (igual ao CSS)
+      const MARGIN=0.15;                  // para o take antes do corte, para nunca mostrar o seguinte
+      const TAKES=[[0,3.0333],[3.0333,6.1],[6.1,9.0333],[9.0333,12.0333]]; // cortes do vídeo
+      let step=0,timer=0,visible=true,clock=0,take=0,playT=0,seekT=0; // step par = foto; ímpar = take
+      const seekTo=i=>{try{vid.currentTime=TAKES[i][0]+0.03}catch(e){}};
       const heroPlay=()=>{const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})};
+      const watch=()=>{                   // checa a cada quadro (o timeupdate é lento demais)
+        if(step%2!==1||vid.paused)return;
+        if(vid.currentTime>=TAKES[take][1]-MARGIN){vid.pause();return}
+        requestAnimationFrame(watch);
+      };
+      vid.addEventListener('playing',watch);
       const heroShow=n=>{
         step=n;const onVideo=step%2===1;
+        clearTimeout(playT);clearTimeout(seekT);
         flip.classList.toggle('is-video',onVideo);
         flip.setAttribute('aria-pressed',onVideo);flip.setAttribute('aria-label',onVideo?'Mostrar a foto':'Mostrar o vídeo');
-        if(onVideo){take=((step-1)/2)%TAKES.length;seekTo(take);heroPlay()}
-        else{vid.pause();seekTo((step/2)%TAKES.length)}  // já deixa o próximo take pronto
+        if(onVideo){
+          take=((step-1)/2)%TAKES.length;
+          if(Math.abs(vid.currentTime-(TAKES[take][0]+0.03))>0.05)seekTo(take);
+          playT=setTimeout(heroPlay,reduce?0:SPIN/2);   // começa quando o vídeo fica de frente
+        }else{
+          vid.pause();
+          // só troca para o próximo take depois que o vídeo some de vista
+          seekT=setTimeout(()=>seekTo((step/2)%TAKES.length),reduce?0:SPIN+60);
+        }
       };
-      vid.addEventListener('timeupdate',()=>{if(step%2===1&&vid.currentTime>=TAKES[take][1]-0.04)vid.pause()});
       const heroTick=()=>{heroShow((step+1)%(TAKES.length*2));clock+=STEP;timer=setTimeout(heroTick,Math.max(0,clock-performance.now()))};
       const heroStart=()=>{clearTimeout(timer);if(reduce||!visible)return;clock=performance.now()+STEP;timer=setTimeout(heroTick,STEP)};
-      const heroStop=()=>{clearTimeout(timer);vid.pause()};
+      const heroStop=()=>{clearTimeout(timer);clearTimeout(playT);vid.pause()};
       flip.addEventListener('click',()=>{heroShow((step+1)%(TAKES.length*2));heroStart()});
       addEventListener('load',()=>{vid.preload='auto';try{vid.load()}catch(e){}seekTo(0)},{once:true});
       if('IntersectionObserver' in window){
-        const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(visible){if(step%2===1)heroPlay();heroStart()}else heroStop()})},{threshold:.35});
+        const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(visible){if(step%2===1&&vid.currentTime<TAKES[take][1]-MARGIN)heroPlay();heroStart()}else heroStop()})},{threshold:.35});
         heroIO.observe(flip);
       }else heroStart();
     }
