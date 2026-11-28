@@ -675,6 +675,21 @@ h1,h2,h3{text-wrap:balance}
 .hero-art .arch{left:15%;right:15%;top:15%;bottom:15%;border-radius:50%}
 .hero-art .arch::after{display:none}
 .hero-art .arch img{object-position:80% 58%}
+
+/* ===== Hero: flip do círculo (foto ↔ vídeo) ===== */
+.hero-art .arch{background:none!important;overflow:visible!important;box-shadow:none!important;perspective:1600px}
+.flip{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;border-radius:50%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.65,0,.35,1);-webkit-tap-highlight-color:transparent}
+.flip.is-video{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--band);box-shadow:var(--shadow)}
+.flip .face img,.flip .face video{display:block;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
+.flip .face-front img{object-position:80% 58%}
+.flip .face-back{transform:rotateY(180deg)}
+.flip:focus-visible{outline:2px solid var(--brand);outline-offset:8px}
+@media (prefers-reduced-motion:reduce){
+  .flip,.flip.is-video{transform:none;transition:none}
+  .flip .face-back{transform:none;opacity:0}
+  .flip.is-video .face-back{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -747,13 +762,19 @@ h1,h2,h3{text-wrap:balance}
           <div class="spec"><b>50 g</b><span>a barra</span></div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 500 500">
+      <div class="hero-art">
+        <svg class="ring" viewBox="0 0 500 500" aria-hidden="true">
           <defs><path id="circ" d="M250,250 m-232,0 a232,232 0 1,1 464,0 a232,232 0 1,1 -464,0"/></defs>
           <text><textPath href="#circ">Gostoso por inteiro · Gostoso por inteiro · Gostoso por inteiro · Gostoso por inteiro · </textPath></text>
         </svg>
-        <div class="arch"><img src="mesa.webp" alt="" width="1376" height="768"></div>
-        <div class="stamp"><span><b>novo</b>brownie<br>de cacau</span></div>
+        <div class="arch">
+          <!-- Flip: a foto vira e mostra o vídeo; volta sozinha quando o vídeo acaba. Toque alterna. -->
+          <button class="flip" id="heroFlip" type="button" aria-pressed="false" aria-label="Mostrar o vídeo">
+            <span class="face face-front"><img src="mesa.webp" alt="" width="1376" height="768"></span>
+            <span class="face face-back"><video muted playsinline preload="none" poster="hero-video-poster.webp"><source src="hero-video.mp4" type="video/mp4"><source src="hero-video.webm" type="video/webm"></video></span>
+          </button>
+        </div>
+        <div class="stamp" aria-hidden="true"><span><b>novo</b>brownie<br>de cacau</span></div>
       </div>
     </div>
   </section>
@@ -1371,6 +1392,31 @@ h1,h2,h3{text-wrap:balance}
     const pick=()=>{bigImg.src=img.dataset.big||img.src;bigImg.alt=img.alt;$$('.lineup li').forEach(x=>x.classList.toggle('sel',x===li));if(biteBtn.getAttribute('aria-pressed')!=='true')biteToggle();$('#sabores').scrollIntoView({behavior:reduce?'instant':'smooth'})};
     li.onclick=pick;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
   });
+
+
+  /* ---------- Hero: flip do círculo (foto ↔ vídeo) ---------- */
+  {
+    const flip=$('#heroFlip'),vid=flip&&flip.querySelector('video');
+    if(flip&&vid){
+      let onVideo=false,timer=0,visible=true;
+      const FRONT_MS=3500;
+      const schedule=()=>{clearTimeout(timer);if(reduce||!visible||onVideo)return;timer=setTimeout(()=>setFace(true),FRONT_MS)};
+      function setFace(v){
+        onVideo=v;flip.classList.toggle('is-video',v);
+        flip.setAttribute('aria-pressed',v);flip.setAttribute('aria-label',v?'Mostrar a foto':'Mostrar o vídeo');
+        if(v){vid.preload='auto';try{vid.currentTime=0}catch(e){}const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}
+        else{setTimeout(()=>{if(!onVideo)vid.pause()},reduce?0:1200)}
+        schedule();
+      }
+      vid.addEventListener('ended',()=>{if(onVideo)setFace(false)});
+      flip.addEventListener('click',()=>setFace(!onVideo));
+      addEventListener('load',()=>{vid.preload='auto';try{vid.load()}catch(e){}},{once:true});
+      if('IntersectionObserver' in window){
+        const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(!visible){clearTimeout(timer);vid.pause()}else if(onVideo){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{})}else schedule()})},{threshold:.35});
+        heroIO.observe(flip);
+      }else schedule();
+    }
+  }
 
   /* ---------- Avisos do protótipo ---------- */
   $$('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
