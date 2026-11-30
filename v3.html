@@ -704,6 +704,48 @@ h1,h2,h3{text-wrap:balance}
 
 /* Mockup novo (29/11): barra centralizada no círculo do hero */
 .flip .face-front img,.hero-art .arch .face-front img{object-position:50% 50%}
+
+/* ===== Seja parceiro (revisão v2 · 29/11) ===== */
+.partner{--brand:#185B64;--bg:#F4F2EC;--line:rgba(24,91,100,.18);--brand-soft:rgba(24,91,100,.08);background:#F4F2EC}
+.partner .page-head{border-bottom:0;padding-bottom:clamp(20px,3vw,36px)}
+.partner .page-head h1{max-width:18ch}
+.partner-cards{padding-top:0;padding-bottom:clamp(64px,8vw,112px)}
+.partner .pros-grid{margin-top:0;align-items:stretch}
+@media (min-width:901px){.partner .pro-body .k{min-height:2.6em}.partner .pro-body h3{min-height:2.5em}}
+.sub-menu{min-width:0;width:max-content}.nav .sub-menu a{white-space:nowrap}
+.partner .pro-body .btn{margin-top:auto;align-self:stretch;justify-content:center;min-height:48px}
+.partner .pro-img img.pos-trilha{object-position:50% 40%}
+.partner .pro:hover .pro-img img{transform:none}
+.innov{margin-top:18px;border-radius:26px;border:1px solid var(--line);background:transparent;padding:clamp(20px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.innov-txt{flex:1 1 460px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.innov .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brand)}
+.innov h2{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.2;color:var(--fg)}
+.innov p{color:var(--muted);font-size:.97rem;max-width:70ch}
+.innov .btn{min-height:48px;flex:none}
+@media (max-width:640px){.innov .btn{flex:1 1 100%;justify-content:center}}
+/* Formulário de interesse */
+.lead-sheet .lead-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lead-sheet h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.15}
+.lead-sheet .x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);font-size:1.2rem}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0;padding:0;margin:0}
+.who legend{font-size:.84rem;font-weight:500;margin-bottom:8px}
+.who label{position:relative}
+.who input{position:absolute;opacity:0;pointer-events:none}
+.who span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);font-size:.82rem;line-height:1.2;cursor:pointer}
+.who input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.who input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:520px){.who{grid-template-columns:1fr 1fr}}
+.field select,.field textarea{border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);padding:0 14px;font:inherit;font-weight:400}
+.field select{height:48px}
+.field textarea{min-height:110px;padding:12px 14px;resize:vertical}
+.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
+.field small{font-weight:400;color:var(--muted)}
+.field.err input,.field.err select,.field.err textarea{border-color:#B4432F}
+.lead-err{color:#B4432F;font-size:.84rem;min-height:1.2em;margin:0}
+.privacy{font-size:.82rem;color:var(--muted);line-height:1.5}
+.privacy summary{cursor:pointer;color:var(--brand);font-weight:500;margin-top:6px}
+.privacy details p{margin:8px 0 0}
+@media (max-width:520px){.lead-sheet .fgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -719,11 +761,12 @@ h1,h2,h3{text-wrap:balance}
       <a href="#produtos">Produtos</a>
       <a href="#a-gira" data-nav="a-gira">A GIRA</a>
       <div class="nav-sub">
-        <a href="#profissionais" data-nav="profissionais">Para profissionais</a>
+        <a href="#profissionais" data-nav="profissionais">Seja parceiro</a>
         <div class="sub-menu">
-          <a href="#revenda">Revenda e varejo</a>
-          <a href="#nutricionistas">Nutricionistas e prescritores</a>
+          <a href="#revenda">Varejo e revenda</a>
+          <a href="#nutricionistas">Nutricionistas e profissionais de saúde</a>
           <a href="#criadores">Criadores e comunidades</a>
+          <a href="#inovacao">Novas possibilidades</a>
         </div>
       </div>
       <a href="#blog" data-nav="blog">Blog</a>
@@ -746,10 +789,11 @@ h1,h2,h3{text-wrap:balance}
   </div>
   <a href="#produtos">Produtos</a>
   <a href="#a-gira">A GIRA</a>
-  <a href="#profissionais">Para profissionais</a>
-  <a class="mnav-sub" href="#revenda">Revenda e varejo</a>
-  <a class="mnav-sub" href="#nutricionistas">Nutricionistas e prescritores</a>
+  <a href="#profissionais">Seja parceiro</a>
+  <a class="mnav-sub" href="#revenda">Varejo e revenda</a>
+  <a class="mnav-sub" href="#nutricionistas">Nutricionistas e profissionais de saúde</a>
   <a class="mnav-sub" href="#criadores">Criadores e comunidades</a>
+  <a class="mnav-sub" href="#inovacao">Novas possibilidades</a>
   <a href="#blog">Blog</a>
   <a class="btn btn-light" href="#produtos" data-sub>Assinar a GIRA</a>
 </div>
@@ -1053,31 +1097,44 @@ h1,h2,h3{text-wrap:balance}
   </section>
 </div>
 
-<!-- ================= PÁGINA: PARA PROFISSIONAIS ================= -->
-<div data-page="profissionais" id="profissionais" data-title="Para profissionais · GIRA" hidden>
+<!-- ================= PÁGINA: SEJA PARCEIRO (revisão v2) ================= -->
+<div data-page="profissionais" id="profissionais" class="partner" data-title="Seja parceiro · GIRA" hidden>
+  <!-- 01 | Hero -->
   <header class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Para profissionais</span>
-      <h1>Vamos fazer a GIRA chegar mais longe juntos.</h1>
-      <p class="lede">Escolha como você quer trabalhar com a gente.</p>
+      <span class="eyebrow">Seja parceiro</span>
+      <h1>Boas conexões movem grandes mudanças.</h1>
+      <p class="lede">Acreditamos que uma alimentação melhor se constrói em conjunto. Se você compartilha dessa visão, queremos conhecer você.</p>
     </div>
   </header>
-  <section class="section">
+  <section class="section partner-cards">
     <div class="wrap">
       <div class="pros-grid">
+        <!-- 02 | Varejo. Direção de arte: display aprovado em empório, café ou loja de produtos naturais (foto a produzir); embalagem atualizada, sem extremidades coloridas -->
         <article class="pro pro-block" id="revenda">
-          <div class="pro-img"><img src="display-cena.webp" alt="Display GIRA com barras sobre balcão"></div>
-          <div class="pro-body"><span class="k">Revenda e varejo</span><h3>Um pequeno outdoor no seu balcão.</h3><p>Display com 12 barras, reconhecível de longe. Condições para mercados, empórios, cafés e academias.</p><button class="btn btn-ghost" type="button" data-contact="Revenda e varejo">Quero revender</button></div>
+          <div class="pro-img"><img src="display-cena.webp" alt="Display GIRA com 12 barras Brownie de Cacau"></div>
+          <div class="pro-body"><span class="k">Varejo e revenda</span><h3>Uma novidade que faz sentido na sua prateleira.</h3><p>Produtos que combinam sabor, qualidade nutricional e uma proposta diferente para consumidores que valorizam boas escolhas. Vamos levar a GIRA ao seu estabelecimento?</p><button class="btn btn-primary" type="button" data-lead="varejo">Quero revender</button></div>
         </article>
+        <!-- 03 | Nutrição. Direção de arte: profissional analisando composição ou rótulo em consulta (foto a produzir) -->
         <article class="pro pro-block" id="nutricionistas">
-          <div class="pro-img contain"><img src="barra-mockup.png" alt="Barra GIRA"></div>
-          <div class="pro-body"><span class="k">Nutricionistas e prescritores</span><h3>Uma opção para indicar com tranquilidade.</h3><p>Ficha técnica, composição e amostras para conhecer a barra antes de recomendar.</p><button class="btn btn-ghost" type="button" data-contact="Nutricionistas e prescritores">Pedir material técnico</button></div>
+          <div class="pro-img contain"><img src="barra-mockup.png" alt="Barra GIRA Brownie de Cacau"></div>
+          <div class="pro-body"><span class="k">Nutricionistas e profissionais de saúde</span><h3>Ciência, equilíbrio e prazer à mesa.</h3><p>Acreditamos em uma nutrição que combina qualidade, sabor e equilíbrio. Conheça nossa proposta e acompanhe as iniciativas que estamos desenvolvendo para profissionais de saúde.</p><button class="btn btn-primary" type="button" data-lead="nutricao">Quero conhecer</button></div>
         </article>
+        <!-- 04 | Comunidades. Direção de arte: pessoas em experiência coletiva, com movimento e espontaneidade (foto provisória) -->
         <article class="pro pro-block" id="criadores">
-          <div class="pro-img"><img src="barra-mockup-circulo.png" alt="Barra GIRA Brownie de Cacau"></div>
-          <div class="pro-body"><span class="k">Criadores e comunidades</span><h3>Gente boa em movimento.</h3><p>Trilha, pedal, surf, escalada, yoga. Se a sua comunidade gosta de estar lá fora, a gente quer conversar.</p><button class="btn btn-ghost" type="button" data-contact="Criadores e comunidades">Falar com a GIRA</button></div>
+          <div class="pro-img"><img src="foto-trilha.webp" alt="Pessoa com mochila numa trilha à beira-mar" class="pos-trilha"></div>
+          <div class="pro-body"><span class="k">Criadores e comunidades</span><h3>Gente boa em movimento.</h3><p>Esporte, natureza, saúde, bem-estar e vida em movimento. Queremos nos conectar com pessoas e comunidades que compartilham nosso jeito de enxergar a vida.</p><button class="btn btn-primary" type="button" data-lead="criadores">Vamos criar juntos</button></div>
         </article>
       </div>
+      <!-- 05 | Inovação: faixa horizontal de menor protagonismo -->
+      <aside class="innov pro-block" id="inovacao" aria-labelledby="innov-h">
+        <div class="innov-txt">
+          <span class="k">Novas possibilidades</span>
+          <h2 id="innov-h">A inovação também acontece em conjunto.</h2>
+          <p>Você representa uma empresa, instituição de pesquisa ou organização interessada em desenvolver novas soluções sustentáveis para a alimentação? Queremos explorar possibilidades de colaboração.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-lead="inovacao">Conversar com a GIRA</button>
+      </aside>
     </div>
   </section>
 </div>
@@ -1138,7 +1195,7 @@ h1,h2,h3{text-wrap:balance}
       <details><summary>Como funciona a assinatura?</summary><p>Você escolhe 8, 12 ou 24 barras por entrega, todo mês ou a cada 15 dias. O frete é grátis, e dá para pausar ou cancelar quando quiser.</p></details>
       <details><summary>Qual é o prazo de entrega?</summary><p>O pedido sai em até 2 dias úteis. Compras acima de R$ 99 e todas as assinaturas têm frete grátis.</p></details>
       <details><summary>O que é um alimento circular?</summary><p>É um alimento feito com um ingrediente que já existia na indústria e recebia pouca atenção. A GIRA transforma esse ingrediente em algo seguro, estável e gostoso.</p></details>
-      <details><summary>Onde encontro a GIRA?</summary><p>Por enquanto, aqui na loja. Os pontos de venda entram nesta resposta assim que forem confirmados. Se você tem um negócio, fale com a gente pela página de revenda.</p></details>
+      <details><summary>Onde encontro a GIRA?</summary><p>Por enquanto, aqui na loja. Os pontos de venda entram nesta resposta assim que forem confirmados. Se você tem um negócio, fale com a gente pela página <a href="#revenda">Seja parceiro</a>.</p></details>
       <div class="help"><div><h3>Ficou alguma dúvida?</h3><p>Responde a gente no WhatsApp.</p></div><button class="btn btn-primary" type="button" data-toast="O link do WhatsApp da GIRA entra aqui na versão final.">Falar no WhatsApp</button></div>
     </div>
   </section>
@@ -1166,7 +1223,7 @@ h1,h2,h3{text-wrap:balance}
       <div><svg class="logo" viewBox="-1 0 1911 543"><use href="#gira"/></svg><p class="foot-tag">Gostoso por inteiro.</p></div>
       <div><h4>Loja</h4><ul><li><a href="#produtos">Brownie de Cacau</a></li><li><a href="#produtos" data-sub>GIRA todo mês</a></li><li><a href="#sabores">Próximos sabores</a></li></ul></div>
       <div><h4>A GIRA</h4><ul><li><a href="#a-gira">Nossa história</a></li><li><a href="#na-midia">Na mídia</a></li><li><a href="#blog">Blog</a></li></ul></div>
-      <div><h4>Ajuda</h4><ul><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#profissionais">Para profissionais</a></li><li><span style="color:var(--band-muted)">ola@gira.com.br</span></li></ul></div>
+      <div><h4>Ajuda</h4><ul><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#profissionais">Seja parceiro</a></li><li><span style="color:var(--band-muted)">ola@gira.com.br</span></li></ul></div>
     </div>
     <div class="legal"><span>Protótipo de apresentação. Embalagens, valores nutricionais, preços e sabores são ilustrativos e não representam o produto final.</span><span>© 2026 GIRA</span></div>
   </div>
@@ -1449,6 +1506,77 @@ h1,h2,h3{text-wrap:balance}
         heroIO.observe(flip);
       }else heroStart();
     }
+  }
+
+
+  /* ---------- Seja parceiro: formulário único que adapta os campos ao perfil ---------- */
+  {
+    const LEAD={
+      varejo:{label:'Varejo',title:'Leve a GIRA ao seu estabelecimento',fields:[
+        ['nome','Nome',1],['estab','Estabelecimento',1],['cidade','Cidade/UF',1,'Ex.: Salvador/BA'],
+        ['tipo','Tipo de estabelecimento',1,null,['Empório','Café','Loja de produtos naturais','Mercado','Academia ou estúdio','Outro']],
+        ['insta','Instagram ou site',0],['whats','WhatsApp',0,null,null,'tel'],['email','E-mail',1,null,null,'email']]},
+      nutricao:{label:'Nutrição',title:'Conheça a proposta da GIRA',fields:[
+        ['nome','Nome',1],['prof','Profissão',1,null,['Nutricionista','Médico(a)','Profissional de educação física','Outro profissional de saúde']],
+        ['registro','Registro profissional',0,'Se aplicável'],['cidade','Cidade/UF',1,'Ex.: Salvador/BA'],
+        ['insta','Instagram profissional',0],['email','E-mail',1,null,null,'email'],['whats','WhatsApp',0,null,null,'tel']]},
+      criadores:{label:'Criadores',title:'Vamos criar juntos',fields:[
+        ['nome','Nome',1],['perfil','Comunidade ou perfil',1],['redes','Redes sociais',1,'@ ou link'],
+        ['area','Área de atuação',1,null,['Esporte','Natureza e outdoor','Saúde e bem-estar','Vida em movimento','Outra']],
+        ['cidade','Cidade/UF',1,'Ex.: Salvador/BA'],['email','E-mail',1,null,null,'email'],['whats','WhatsApp',0,null,null,'tel']]},
+      inovacao:{label:'Inovação',title:'Conversar com a GIRA',fields:[
+        ['nome','Nome',1],['org','Organização',1],['email','E-mail',1,null,null,'email'],
+        ['desc','Breve descrição da possibilidade de colaboração',1,null,null,'area']]}
+    };
+    const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const leadModal=$('#modal'),leadSheet=$('#sheet'),leadScrim=$('#scrim');
+    let leadProfile='varejo',leadVals={};
+    const fieldHTML=([id,label,req,hint,opts,type])=>{
+      const cls='field'+((type==='area'||id==='desc')?' full':'');
+      const lab=`${esc(label)}${req?'':' <small>(opcional)</small>'}`;
+      const v=esc(leadVals[id]||'');
+      let ctl;
+      if(opts)ctl=`<select id="lf-${id}" name="${id}"${req?' required':''}><option value="">Selecione</option>${opts.map(o=>`<option${leadVals[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+      else if(type==='area')ctl=`<textarea id="lf-${id}" name="${id}"${req?' required':''}>${v}</textarea>`;
+      else ctl=`<input id="lf-${id}" name="${id}" type="${type||'text'}" value="${v}"${hint?` placeholder="${esc(hint)}"`:''}${type==='email'?' autocomplete="email"':id==='nome'?' autocomplete="name"':type==='tel'?' autocomplete="tel" inputmode="tel"':''}${req?' required':''}>`;
+      return `<label class="${cls}" for="lf-${id}"><span>${lab}</span>${ctl}</label>`;
+    };
+    const renderLead=()=>{
+      const P=LEAD[leadProfile];
+      leadSheet.className='sheet lead-sheet';
+      leadSheet.innerHTML=`<div class="lead-h"><div><span class="eyebrow">Seja parceiro</span><h2 id="ck-title">${esc(P.title)}</h2></div><button class="x" type="button" id="leadClose" aria-label="Fechar">×</button></div>
+      <form id="leadPartner" novalidate>
+        <fieldset class="who"><legend>Você é de qual perfil?</legend>${Object.entries(LEAD).map(([k,o])=>`<label><input type="radio" name="perfil" value="${k}"${k===leadProfile?' checked':''}><span>${esc(o.label)}</span></label>`).join('')}</fieldset>
+        <div class="fgrid" style="margin-top:18px">${P.fields.map(fieldHTML).join('')}</div>
+        <div class="privacy" style="margin-top:16px">Usamos estes dados apenas para responder ao seu interesse em ser parceiro da GIRA e para organizar os contatos por perfil e região. Não vendemos nem compartilhamos seus dados para fins de publicidade de terceiros.
+          <details><summary>Aviso de privacidade</summary><p>Coletamos os dados que você informa neste formulário para entrar em contato sobre parcerias com a GIRA. Eles ficam guardados apenas enquanto forem necessários para essa finalidade. Você pode pedir acesso, correção ou exclusão a qualquer momento pelo ola@gira.com.br, conforme a Lei Geral de Proteção de Dados (LGPD).</p></details>
+        </div>
+        <p class="lead-err" id="leadErr" aria-live="polite"></p>
+        <div class="sheet-actions"><button class="btn btn-ghost" type="button" id="leadCancel">Cancelar</button><button class="btn btn-primary" type="submit">Cadastrar meu interesse</button></div>
+      </form>`;
+      $('#leadClose').onclick=closeLead;$('#leadCancel').onclick=closeLead;
+      leadSheet.querySelectorAll('input[name=perfil]').forEach(r=>r.onchange=()=>{collect();leadProfile=r.value;renderLead();const f=leadSheet.querySelector('.fgrid input,.fgrid select');f&&f.focus()});
+      $('#leadPartner').onsubmit=submitLead;
+    };
+    const collect=()=>{leadSheet.querySelectorAll('.fgrid [name]').forEach(el=>{leadVals[el.name]=el.value})};
+    function submitLead(e){
+      e.preventDefault();collect();
+      let bad=null;
+      leadSheet.querySelectorAll('.fgrid [name]').forEach(el=>{
+        const ok=(!el.required||el.value.trim())&&(el.type!=='email'||!el.value.trim()||/^\S+@\S+\.\S+$/.test(el.value.trim()));
+        el.closest('.field').classList.toggle('err',!ok);if(!ok&&!bad)bad=el;
+      });
+      if(bad){$('#leadErr').textContent='Confira os campos destacados.';bad.focus();return}
+      leadSheet.innerHTML=`<div class="done"><svg class="logo spinlogo" viewBox="-1 0 1911 543" aria-hidden="true"><use href="#gira"/></svg><h2 id="ck-title" style="font-family:var(--serif)">Interesse cadastrado.</h2><p class="lede" style="max-width:44ch">Obrigado, ${esc((leadVals.nome||'').split(' ')[0]||'')}. A GIRA está em fase de pré-lançamento: vamos entrar em contato quando houver novidades para o seu perfil.</p><p class="ph-note">Protótipo de apresentação: os dados deste formulário não são enviados.</p><button class="btn btn-primary" type="button" id="leadOk">Fechar</button></div>`;
+      $('#leadOk').onclick=closeLead;leadVals={};
+    }
+    function openLead(profile){
+      leadProfile=profile;leadVals={};renderLead();
+      leadModal.hidden=false;leadScrim.hidden=false;requestAnimationFrame(()=>leadScrim.classList.add('on'));
+      setTimeout(()=>{const f=leadSheet.querySelector('.fgrid input');f&&f.focus()},100);
+    }
+    function closeLead(){leadModal.hidden=true;leadSheet.className='sheet';leadScrim.classList.remove('on');setTimeout(()=>{if(leadModal.hidden&&!$('#drawer').classList.contains('on'))leadScrim.hidden=true},350)}
+    $$('[data-lead]').forEach(b=>b.onclick=()=>openLead(b.dataset.lead));
   }
 
   /* ---------- Avisos do protótipo ---------- */
