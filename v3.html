@@ -199,7 +199,7 @@ p{margin:0}
 .bite-disc{position:relative;width:100%;max-width:560px;aspect-ratio:1;display:grid;place-items:center}
 .bite-disc::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--band)}
 .bite-disc::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--line)}
-.stage-btn{position:relative;z-index:1;width:104%;aspect-ratio:1087/555;border:0;padding:0;background:none;border-radius:20px}
+.stage-btn{position:relative;z-index:1;width:104%;aspect-ratio:1000/468;border:0;padding:0;background:none;border-radius:20px}
 .stage-btn .brownie{position:absolute;left:4%;top:6%;width:92%;height:88%;object-fit:contain;transform:scale(.84);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .stage-btn .half{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(8,30,36,.35));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .45s ease .55s}
 .half.l{clip-path:polygon(0 0,50% 0,48.6% 9%,51.2% 18%,48.8% 27%,51.4% 37%,48.5% 47%,51.1% 57%,48.7% 66%,51.3% 76%,48.9% 86%,50.6% 94%,49.5% 100%,0 100%)}
@@ -701,6 +701,9 @@ h1,h2,h3{text-wrap:balance}
   .occ-card.ph.txt-top h3{font-size:1.12rem}
   .occ-card.ph.txt-top p{font-size:.86rem;line-height:1.4}
 }
+
+/* Mockup novo (29/11): barra centralizada no círculo do hero */
+.flip .face-front img,.hero-art .arch .face-front img{object-position:50% 50%}
 </style>
 </head>
 <body>
@@ -781,7 +784,7 @@ h1,h2,h3{text-wrap:balance}
         <div class="arch">
           <!-- Flip: a foto vira e mostra o vídeo; volta sozinha quando o vídeo acaba. Toque alterna. -->
           <button class="flip" id="heroFlip" type="button" aria-pressed="false" aria-label="Mostrar o vídeo">
-            <span class="face face-front"><img src="mesa.webp" alt="" width="1376" height="768"></span>
+            <span class="face face-front"><img src="barra-mockup-circulo.png" alt="" width="1000" height="1000"></span>
             <span class="face face-back"><video muted playsinline preload="none" poster="hero-video-poster.webp"><source src="hero-video.mp4" type="video/mp4"><source src="hero-video.webm" type="video/webm"></video></span>
           </button>
         </div>
@@ -825,8 +828,8 @@ h1,h2,h3{text-wrap:balance}
           <div class="bite-disc">
             <img class="bite-round" src="textura-redonda.webp" alt="Textura do Brownie de Cacau vista de cima">
             <button class="stage-btn" type="button" id="biteBtn" aria-pressed="false" aria-label="Abrir a embalagem">
-              <img class="half l" src="bar-teal.webp" alt="">
-              <img class="half r" src="bar-teal.webp" alt="">
+              <img class="half l" src="barra-mockup.png" alt="">
+              <img class="half r" src="barra-mockup.png" alt="">
             </button>
           </div>
           <span class="tap" id="biteHint" aria-hidden="true">Toque na barra para abrir</span>
@@ -879,7 +882,7 @@ h1,h2,h3{text-wrap:balance}
             <rect y="430" width="400" height="90" fill="#E8E3D7"/>
             <rect y="430" width="400" height="6" fill="#D4CDBC"/>
           </svg>
-          <img src="bar-teal.webp" alt="">
+          <img src="barra-mockup.png" alt="">
         </div>
         <span class="col-h them">Barra típica da categoria</span>
         <div class="vs-row us r2"><small>Textura</small><p>Macia e densa</p></div>
@@ -921,12 +924,11 @@ h1,h2,h3{text-wrap:balance}
     <div class="wrap">
       <div class="shop-grid">
         <div class="gallery">
-          <div class="g-main"><img id="gMain" src="bar-teal.webp" alt="Barra GIRA Brownie de Cacau, embalagem off-white com laterais azul-petróleo"></div>
+          <div class="g-main"><img id="gMain" src="barra-mockup.png" alt="Barra GIRA Brownie de Cacau"></div>
           <div class="thumbs" id="thumbs">
-            <button aria-pressed="true" data-src="bar-teal.webp" data-alt="Barra GIRA Brownie de Cacau, embalagem off-white com laterais azul-petróleo"><img src="bar-teal.webp" alt="Embalagem petróleo"></button>
-            <button aria-pressed="false" data-src="bar-cacau.webp" data-alt="Barra GIRA com laterais na cor cacau"><img src="bar-cacau.webp" alt="Embalagem cacau"></button>
+            <button aria-pressed="true" data-src="barra-mockup.png" data-alt="Barra GIRA Brownie de Cacau"><img src="barra-mockup.png" alt="Embalagem"></button>
             <button aria-pressed="false" data-src="display.webp" data-alt="Display da GIRA com 12 barras"><img src="display.webp" alt="Caixa com 12"></button>
-            <button aria-pressed="false" data-src="mesa.webp" data-alt="Duas barras GIRA sobre uma mesa de madeira" data-cover><img class="cover" src="mesa.webp" alt="Barras na mesa"></button>
+            <button aria-pressed="false" data-src="barra-mockup-circulo.png" data-alt="Barra GIRA Brownie de Cacau sobre fundo claro" data-cover><img class="cover" src="barra-mockup-circulo.png" alt="Barra em fundo claro"></button>
             <button aria-pressed="false" data-src="display-b.webp" data-alt="Display GIRA visto de lado"><img src="display-b.webp" alt="Display de lado"></button>
           </div>
         </div>
@@ -1068,11 +1070,11 @@ h1,h2,h3{text-wrap:balance}
           <div class="pro-body"><span class="k">Revenda e varejo</span><h3>Um pequeno outdoor no seu balcão.</h3><p>Display com 12 barras, reconhecível de longe. Condições para mercados, empórios, cafés e academias.</p><button class="btn btn-ghost" type="button" data-contact="Revenda e varejo">Quero revender</button></div>
         </article>
         <article class="pro pro-block" id="nutricionistas">
-          <div class="pro-img contain"><img src="bar-teal.webp" alt="Barra GIRA"></div>
+          <div class="pro-img contain"><img src="barra-mockup.png" alt="Barra GIRA"></div>
           <div class="pro-body"><span class="k">Nutricionistas e prescritores</span><h3>Uma opção para indicar com tranquilidade.</h3><p>Ficha técnica, composição e amostras para conhecer a barra antes de recomendar.</p><button class="btn btn-ghost" type="button" data-contact="Nutricionistas e prescritores">Pedir material técnico</button></div>
         </article>
         <article class="pro pro-block" id="criadores">
-          <div class="pro-img"><img src="mesa.webp" alt="Duas barras GIRA na mesa"></div>
+          <div class="pro-img"><img src="barra-mockup-circulo.png" alt="Barra GIRA Brownie de Cacau"></div>
           <div class="pro-body"><span class="k">Criadores e comunidades</span><h3>Gente boa em movimento.</h3><p>Trilha, pedal, surf, escalada, yoga. Se a sua comunidade gosta de estar lá fora, a gente quer conversar.</p><button class="btn btn-ghost" type="button" data-contact="Criadores e comunidades">Falar com a GIRA</button></div>
         </article>
       </div>
@@ -1197,7 +1199,7 @@ h1,h2,h3{text-wrap:balance}
 
   /* ---------- Plans ---------- */
   const PLANS={
-    conhecer:{name:'Caixa para conhecer',img:'bar-teal.webp',price:()=>39.60,detail:()=>'4 barras · Brownie de Cacau',per:'R$ 9,90 por barra'},
+    conhecer:{name:'Caixa para conhecer',img:'barra-mockup.png',price:()=>39.60,detail:()=>'4 barras · Brownie de Cacau',per:'R$ 9,90 por barra'},
     perto:{name:'Caixa para ter por perto',img:'display.webp',price:()=>106.80,detail:()=>'12 barras · Brownie de Cacau',per:'R$ 8,90 por barra'},
     mes:{name:'GIRA todo mês',img:'display-b.webp',sub:true,
       price:()=>{const u=sub.qty>=24?7.40:7.57;return +(sub.qty*u).toFixed(2)},
